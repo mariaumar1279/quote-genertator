@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspirational Quote Generator</title>
+</head>
+
+<style>
+    /* CSS Variables for theming */
+    :root {
+        --primary-color: #3498db;
+        --secondary-color: #2c3e50;
+        --accent-color: #e74c3c;
+        --light-color: #ecf0f1;
+        --dark-color: #34495e;
+        --success-color: #2ecc71;
+        --text-color: #333;
+        --text-light: #7f8c8d;
+        --shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        --transition: all 0.3s ease;
+    }
+
+    /* Base Styles */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: var(--text-color);
+        padding: 20px;
+        transition: var(--transition);
+    }
+
+    .container {
+        width: 90%;
+        max-width: 650px;
+        text-align: center;
+        padding: 40px;
+        background-color: white;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+    }
+
+    h1 {
+        margin-bottom: 30px;
+        color: var(--secondary-color);
+        font-size: 2.5rem;
+        position: relative;
+        display: inline-block;
+    }
+
+    h1:after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 4px;
+        background: var(--primary-color);
+        border-radius: 2px;
+    }
+
+    .quote-box {
+        background-color: var(--light-color);
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        position: relative;
+        transition: var(--transition);
+        min-height: 220px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .quote-icon {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        font-size: 24px;
+        color: var(--primary-color);
+        opacity: 0.3;
+    }
+
+    #quote-text {
+        font-size: 1.6rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+        font-weight: 500;
+        transition: var(--transition);
+    }
+
+    #quote-author {
+        font-style: italic;
+        color: var(--text-light);
+        font-size: 1.2rem;
+        text-align: right;
+        transition: var(--transition);
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    button {
+        background-color: var(--primary-color);
+        color: white;
+        border: none;
+        padding: 14px 28px;
+        font-size: 1rem;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    button:active {
+        transform: translateY(0);
+    }
+
+    #tweet-btn {
+        background-color: #1da1f2;
+    }
+
+    #copy-btn {
+        background-color: var(--secondary-color);
+    }
+
+    .notification {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 15px 25px;
+        background-color: var(--success-color);
+        color: white;
+        border-radius: 50px;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 1000;
+    }
+
+    .notification.show {
+        opacity: 1;
+    }
+
+    /* Animation Classes */
+    .fade-in {
+        animation: fadeIn 1s ease forwards;
+    }
+
+    .fade-out {
+        animation: fadeOut 0.5s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes fadeOut {
+        from {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        to {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .container {
+            padding: 30px 20px;
+        }
+
+        #quote-text {
+            font-size: 1.4rem;
+        }
+
+        .buttons {
+            flex-direction: column;
+        }
+
+        button {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        h1 {
+            font-size: 2rem;
+        }
+
+        #quote-text {
+            font-size: 1.2rem;
+        }
+
+        #quote-author {
+            font-size: 1rem;
+        }
+
+        .quote-box {
+            padding: 20px;
+        }
+    }
+</style>
+
+<body>
+    <div class="container fade-in">
+        <h1>Inspirational Quotes</h1>
+        <div class="quote-box">
+            <i class="fas fa-quote-left quote-icon"></i>
+            <p id="quote-text">Click the button to generate a quote!</p>
+            <p id="quote-author"></p>
+        </div>
+        <div class="buttons">
+            <button id="generate-btn">
+                <i class="fas fa-sync-alt"></i> New Quote
+            </button>
+            <button id="tweet-btn">
+                <i class="fab fa-twitter"></i> Tweet
+            </button>
+            <button id="copy-btn">
+                <i class="fas fa-copy"></i> Copy
+            </button>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">Quote copied to clipboard!</div>
+
+    <script>
+        // Array of quote objects
+        const quotes = [
+            {
+                text: "The only way to do great work is to love what you do.",
+                author: "Steve Jobs"
+            },
+            {
+                text: "Life is what happens when you're busy making other plans.",
+                author: "John Lennon"
+            },
+            {
+                text: "The future belongs to those who believe in the beauty of their dreams.",
+                author: "Eleanor Roosevelt"
+            },
+            {
+                text: "Whoever is happy will make others happy too.",
+                author: "Anne Frank"
+            },
+            {
+                text: "It is during our darkest moments that we must focus to see the light.",
+                author: "Aristotle"
+            },
+            {
+                text: "Be yourself; everyone else is already taken.",
+                author: "Oscar Wilde"
+            },
+            {
+                text: "You must be the change you wish to see in the world.",
+                author: "Mahatma Gandhi"
+            },
+            {
+                text: "Spread love everywhere you go. Let no one ever come to you without leaving happier.",
+                author: "Mother Teresa"
+            },
+            {
+                text: "The greatest glory in living lies not in never falling, but in rising every time we fall.",
+                author: "Nelson Mandela"
+            },
+            {
+                text: "The way to get started is to quit talking and begin doing.",
+                author: "Walt Disney"
+            }
+        ];
+
+        // Get DOM elements
+        const quoteText = document.getElementById('quote-text');
+        const quoteAuthor = document.getElementById('quote-author');
+        const generateBtn = document.getElementById('generate-btn');
+        const tweetBtn = document.getElementById('tweet-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const notification = document.getElementById('notification');
+        const quoteBox = document.querySelector('.quote-box');
+
+        // Store current quote
+        let currentQuote = null;
+
+        // Function to generate a random quote with animation
+        function generateQuote() {
+            // Add fade-out animation
+            quoteText.classList.add('fade-out');
+            quoteAuthor.classList.add('fade-out');
+
+            // Wait for animation to complete before changing content
+            setTimeout(() => {
+                // Generate a random index
+                const randomIndex = Math.floor(Math.random() * quotes.length);
+
+                // Get the random quote
+                currentQuote = quotes[randomIndex];
+
+                // Update the HTML elements
+                quoteText.textContent = currentQuote.text;
+                quoteAuthor.textContent = "- " + currentQuote.author;
+
+                // Remove fade-out and add fade-in animation
+                quoteText.classList.remove('fade-out');
+                quoteAuthor.classList.remove('fade-out');
+                quoteText.classList.add('fade-in');
+                quoteAuthor.classList.add('fade-in');
+
+                // Remove fade-in after animation completes
+                setTimeout(() => {
+                    quoteText.classList.remove('fade-in');
+                    quoteAuthor.classList.remove('fade-in');
+                }, 1000);
+
+            }, 500);
+        }
+
+        // Function to tweet the current quote
+        function tweetQuote() {
+            if (!currentQuote) return;
+
+            const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent('"' + currentQuote.text + '" - ' + currentQuote.author)}`;
+            window.open(twitterUrl, '_blank');
+        }
+
+        // Function to copy quote to clipboard
+        function copyToClipboard() {
+            if (!currentQuote) return;
+
+            const quoteString = `"${currentQuote.text}" - ${currentQuote.author}`;
+            navigator.clipboard.writeText(quoteString).then(() => {
+                // Show notification
+                notification.classList.add('show');
+
+                // Hide notification after 2 seconds
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 2000);
+            });
+        }
+
+        // Add event listeners
+        generateBtn.addEventListener('click', generateQuote);
+        tweetBtn.addEventListener('click', tweetQuote);
+        copyBtn.addEventListener('click', copyToClipboard);
+
+        // Generate a quote when the page loads
+        window.addEventListener('load', generateQuote);
+    </script>
+</body>
+
+</html>
